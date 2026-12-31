@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <title>ธนาคารขยะชุมชน</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js" defer></script>
+  <script src="api.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/home">
+      <img id="logo" alt="" hidden>
+      <span id="bank-name">ธนาคารขยะชุมชน</span>
+    </a>
+    <div class="topbar-actions">
+      <span id="queue-status" class="badge badge-queued" hidden></span>
+      <div id="quick-menu"></div>
+      <button type="button" class="btn btn-ghost" id="contact-btn">ติดต่อเรา</button>
+      <button type="button" class="btn btn-ghost" id="theme-btn" aria-label="สลับโหมดสว่าง/มืด">◐</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav id="sidebar" class="sidebar" aria-label="เมนูหลัก" hidden></nav>
+    <div class="content">
+      <main id="view" tabindex="-1">
+        <noscript>กรุณาเปิดใช้งาน JavaScript</noscript>
+      </main>
+      <footer>
+        <span id="credit"></span>
+        <div id="footer-links"></div>
+      </footer>
+    </div>
+  </div>
+
+  <nav id="bottomnav" class="bottomnav" aria-label="เมนูมือถือ" hidden></nav>
+  <div id="loading" class="loading" role="status" hidden><span class="spinner"></span>กำลังโหลด…</div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <dialog id="dialog"></dialog>
+  <div id="print-area"></div>
+</body>
+</html>

@@ -167,6 +167,11 @@
         save.disabled = false;
       }
     }), 'btn-primary');
+    if (!wastes.length) {
+      save.disabled = true;
+      box.append(h('div', { class: 'error-box' }, 'ยังไม่มีประเภทขยะที่เปิดใช้และมีราคามีผลวันนี้ ',
+        isAdmin() ? h('a', { href: '#/catalog' }, 'ไปกำหนดราคา') : 'กรุณาแจ้งผู้ดูแล'));
+    }
     box.append(h('div', { class: 'card' }, picker.el, editor.el, file, summary, save));
   } });
 

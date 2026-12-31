@@ -14,11 +14,16 @@
 
   /* ---------- ประเภทขยะและราคา ---------- */
   const editWaste = (w) => act(async () => {
-    const f = await dialog(w.id ? 'แก้ไขประเภทขยะ' : 'เพิ่มประเภทขยะ', [
+    const isNew = !w.id;
+    const f = await dialog(isNew ? 'เพิ่มประเภทขยะ' : 'แก้ไขประเภทขยะ', [
       input('รหัส', { name: 'code', required: true, maxlength: 20 }, w.code),
       input('หมวด', { name: 'category', required: true, maxlength: 50 }, w.category),
       input('ชื่อขยะ', { name: 'name', required: true, maxlength: 100 }, w.name),
       input('หน่วย', { name: 'unit', required: true, maxlength: 20 }, w.unit || 'กก.'),
+      input('ราคารับซื้อต่อหน่วย (บาท)', { name: 'price', type: 'number', min: 0, step: '0.01', required: isNew },
+        w.priceSatang == null ? '' : w.priceSatang / 100),
+      input('แต้มต่อหน่วย', { name: 'points', type: 'number', min: 0, step: '0.01', required: true }, w.points ?? 1),
+      input('ราคา/แต้มใหม่มีผลวันที่', { name: 'effectiveDate', type: 'date', min: Api.today(), required: true }, Api.today()),
       input('สถานะ', { name: 'active' }, w.active === false ? '0' : '1', [['1', 'เปิดใช้'], ['0', 'ปิด']]),
       field('รูป (ถ้าต้องการเปลี่ยน)', { name: 'photo', type: 'file', accept: 'image/*' })
     ], 'บันทึก');
@@ -27,9 +32,17 @@
       unit: f.get('unit'), active: f.get('active') === '1' };
     const photo = fileOf(f, 'photo');
     if (photo) data.image = await App.resizeImage(photo, 600);
-    await Api.call('waste.save', data);
-    toast('บันทึกแล้ว');
-    render();
+    const saved = await Api.call('waste.save', data);
+    const price = f.get('price');
+    const points = Number(f.get('points'));
+    // เพิ่มประวัติราคาเฉพาะเมื่อราคาหรือแต้มเปลี่ยน
+    const changed = price !== '' && (Math.round(Number(price) * 100) !== w.priceSatang || points !== w.points);
+    try {
+      if (changed) await Api.call('price.add', { wasteId: saved.id, price: Number(price), points, effectiveDate: f.get('effectiveDate') });
+      toast('บันทึกแล้ว');
+    } finally {
+      render(); // ประเภทขยะบันทึกแล้ว แม้บันทึกราคาไม่สำเร็จ
+    }
   });
 
   const setPrice = (w) => act(async () => {

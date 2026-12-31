@@ -111,3 +111,7 @@ dialog::backdrop { background: rgb(0 0 0 / .5); }
   body.printing-slip .layout { display: none; }
   body.printing-slip #print-area { display: block; max-width: 80mm; font-size: 12px; }
 }
+@media print {
+  body.printing-report .layout { display: none; }
+  body.printing-report #print-area { display: block; font-size: 11px; }
+}
